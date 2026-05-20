@@ -1,0 +1,421 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LocalConnect - Premium Local Job Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#004ac6",
+                        "primary-container": "#2563eb",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006c49",
+                        "background": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "on-surface": "#191c1e",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #004ac6 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 108, 73, 0.05), transparent);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(0, 74, 198, 0.15);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 px-6 py-4">
+<div class="max-w-7xl mx-auto glass rounded-2xl px-6 py-3 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center overflow-hidden">
+<!-- If LOGO_1 is missing, a fallback icon is used inside the brand container -->
+<span class="material-symbols-outlined text-white">hub</span>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-primary font-display">LocalConnect</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-600">
+<a class="hover:text-primary transition-colors" href="#home">Home</a>
+<a class="hover:text-primary transition-colors" href="#jobs">Find Jobs</a>
+<a class="hover:text-primary transition-colors" href="#categories">Categories</a>
+<a class="hover:text-primary transition-colors" href="#about">About</a>
+<a class="hover:text-primary transition-colors" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-sm font-bold text-slate-600 px-4 py-2.5 rounded-xl hover:bg-slate-100 hover:text-primary transition-all duration-300 flex items-center justify-center border border-transparent hover:border-slate-200">Sign In</button>
+<button class="bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-primary-container transition-all shadow-lg shadow-primary/20">Post a Job</button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 overflow-hidden hero-gradient" id="home">
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+<div class="relative z-10">
+<span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-6">Connecting Local Talent</span>
+<h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                    Find your next <span class="text-gradient">career move</span> locally.
+                </h1>
+<p class="text-lg text-slate-600 mb-10 max-w-lg leading-relaxed">
+                    LocalConnect simplifies the path between talented professionals and the best local opportunities in your city.
+                </p>
+<div class="glass p-2 rounded-2xl shadow-xl flex flex-col md:flex-row gap-2 max-w-2xl">
+<div class="flex-1 flex items-center px-4 py-3 gap-3 border-b md:border-b-0 md:border-r border-slate-200">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm" placeholder="Job title or keyword" type="text">
+</div>
+<div class="flex-1 flex items-center px-4 py-3 gap-3">
+<span class="material-symbols-outlined text-slate-400">location_on</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm" placeholder="City or area" type="text">
+</div>
+<button class="bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-primary-container transition-all">Search</button>
+</div>
+<div class="mt-8 flex items-center gap-4 text-sm text-slate-500">
+<span class="font-semibold">Popular:</span>
+<a class="hover:text-primary" href="#">Software</a>
+<a class="hover:text-primary" href="#">Design</a>
+<a class="hover:text-primary" href="#">Marketing</a>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-20 -right-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl transform rotate-2">
+<img alt="Team working" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqgeL3yXz-as3XX12v3r14I3XlZJEEaG1ZKDaRJ-yGKU0MdLPS-ebvHmIUT6H9VEAym2s22so2C-tq9RPPWG-KCV_tbjE86jsKqJMIqxJ0yxOR1QTfzhqcJyqGfp1afN-hh4QuvSMJwMNCwHj9GrBbDjUrLvu-fCr2iv1ecWG80uYs1WgP9BTtdSY5hc2Abj6aXvIcDbZnKjhbjb4wezxGZ3EtAl9355yVnmC_KftShIsl86K5I4JrXb4pqYdjsXtRF6ZnbBnYtIFH">
+</div>
+<!-- Overlapping Element -->
+<div class="absolute -bottom-10 -left-10 glass p-6 rounded-2xl shadow-xl max-w-[240px] transform -rotate-3 hidden md:block">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900">1.2k+ New Jobs</p>
+<p class="text-[10px] text-slate-500">Added this week</p>
+</div>
+</div>
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9U1X-zFAyHT6muEfhqhA1skCAD7rX1rcI5xkMQsFgyvHKE-LhyF81f-GIw-NAGijy1yWEzMbk4zkuRJngHd8DuGJw_pqqvc7mP6FsuA3HX2Wlf13FSfsDorOzX5qpYtFSX2XUoMphMaPyKZA93cAiJ5Nn6SSPZLTDRm_XeVIyDlBOdudilaLh4luWOE2XHLLZxyWrDlC_eJc7bdb5ad_CM5k27tuvdGNgbluEI_UkGSl3GSPxW_R2Tofb2JjijFINN4G3BfnacF2s">
+<img class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcm_MPA76UbX-3m3J8C-ZLNYyBbdpPlX34IHktusR0Zd3KJRE_1Cmg93PUkIJ7ZIfSXlfuztuGxvdkhPFiwHVo_N8R66HcJlazlf8cZLdDNvuYpHxmUai-RhgPTVZ2Tdf9PyM6Q8VCSZuk0GqXx5iBayGlrYUZRjlC0elLZMGxOeX6y8SjA1wrhvYsJQWeLVqcB7lLFrO2DJ-CB4FpAt0BmPjC2y5ueoruka8l_hdUh7Biv_e2Ny3RBkAS6nl5c0MeXVJErvPJt_b1">
+<img class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTRGtaW-Lca2hoKPlStU4-DmeA_Vj3bDm6EPY7iq8hkUHlv9KeFmwSVYnesJPFWoVHK9e7psSHMj7O4SgrMO0Mc_E1KzISotBCK2osHMIu4hUxGTWGMUuGHe2gSwXj5CqyXbMi1RK6gjciEO70_bYbhPwmyq9oZhsYajApVHkiL-BEk-iGJu1tbU1QQ6Q3xR0dG4yWNnzsDQEpsqmIlLUtpq0PmNt3vSwqemszn2HpylPYskTIuBox3o0VVZt9Yevhjf7O7PST0_Z7">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold">+5k</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-12 bg-slate-900 text-white relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="text-center">
+<div class="text-4xl font-extrabold text-primary-container mb-1">500+</div>
+<div class="text-sm text-slate-400 font-medium uppercase tracking-widest">Active Jobs</div>
+</div>
+<div class="text-center">
+<div class="text-4xl font-extrabold text-primary-container mb-1">200+</div>
+<div class="text-sm text-slate-400 font-medium uppercase tracking-widest">Companies</div>
+</div>
+<div class="text-center">
+<div class="text-4xl font-extrabold text-primary-container mb-1">10k+</div>
+<div class="text-sm text-slate-400 font-medium uppercase tracking-widest">Seekers</div>
+</div>
+<div class="text-center">
+<div class="text-4xl font-extrabold text-primary-container mb-1">1.5k+</div>
+<div class="text-sm text-slate-400 font-medium uppercase tracking-widest">Filled</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Jobs -->
+<section class="py-24 bg-white" id="jobs">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<span class="text-primary font-bold text-sm uppercase tracking-widest">Opportunities</span>
+<h2 class="text-4xl font-extrabold text-slate-900 mt-2">Featured Positions</h2>
+</div>
+<a class="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all" href="#">
+                    View all jobs <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Job Card 1 -->
+<div class="glass p-8 rounded-3xl card-hover relative group">
+<div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">code</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-slate-900">Software Developer</h3>
+<span class="bg-blue-100 text-primary text-[10px] font-bold px-2 py-1 rounded">Full Time</span>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-lg">location_on</span> Quetta
+                        </div>
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-lg">payments</span> Rs. 80,000
+                        </div>
+</div>
+<button class="w-full py-4 rounded-xl bg-slate-900 text-white font-bold hover:bg-primary transition-all">Apply Now</button>
+</div>
+<!-- Job Card 2 -->
+<div class="glass p-8 rounded-3xl card-hover relative group">
+<div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">brush</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-slate-900">Graphic Designer</h3>
+<span class="bg-purple-100 text-purple-600 text-[10px] font-bold px-2 py-1 rounded">Remote</span>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-lg">location_on</span> Islamabad
+                        </div>
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-lg">payments</span> Rs. 60,000
+                        </div>
+</div>
+<button class="w-full py-4 rounded-xl bg-slate-900 text-white font-bold hover:bg-primary transition-all">Apply Now</button>
+</div>
+<!-- Job Card 3 -->
+<div class="glass p-8 rounded-3xl card-hover relative group">
+<div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-6 text-green-600 group-hover:bg-green-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-slate-900">Senior Teacher</h3>
+<span class="bg-green-100 text-green-600 text-[10px] font-bold px-2 py-1 rounded">Part Time</span>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-lg">location_on</span> Lahore
+                        </div>
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-lg">payments</span> Rs. 50,000
+                        </div>
+</div>
+<button class="w-full py-4 rounded-xl bg-slate-900 text-white font-bold hover:bg-primary transition-all">Apply Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories -->
+<section class="py-24 bg-background overflow-hidden" id="categories">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<span class="text-primary font-bold text-sm uppercase tracking-widest">Industry Sectors</span>
+<h2 class="text-4xl font-extrabold text-slate-900 mt-2">Explore by Category</h2>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass p-10 rounded-[2rem] text-center card-hover border-none shadow-md">
+<div class="text-5xl mb-6">💻</div>
+<h3 class="font-bold text-slate-900">IT &amp; Software</h3>
+<p class="text-xs text-slate-500 mt-2">124 open roles</p>
+</div>
+<div class="glass p-10 rounded-[2rem] text-center card-hover border-none shadow-md">
+<div class="text-5xl mb-6">🎓</div>
+<h3 class="font-bold text-slate-900">Education</h3>
+<p class="text-xs text-slate-500 mt-2">86 open roles</p>
+</div>
+<div class="glass p-10 rounded-[2rem] text-center card-hover border-none shadow-md">
+<div class="text-5xl mb-6">🏛️</div>
+<h3 class="font-bold text-slate-900">Government</h3>
+<p class="text-xs text-slate-500 mt-2">42 open roles</p>
+</div>
+<div class="glass p-10 rounded-[2rem] text-center card-hover border-none shadow-md">
+<div class="text-5xl mb-6">📈</div>
+<h3 class="font-bold text-slate-900">Marketing</h3>
+<p class="text-xs text-slate-500 mt-2">67 open roles</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Us (Creative Layout) -->
+<section class="py-24 bg-white overflow-hidden" id="about">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2 relative">
+<div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl">
+<img alt="Team meeting" class="w-full h-full object-cover aspect-square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIjmdxgehssY-m5QA9JI_PyHzFFqRa81TjJxkNAZT77gwkkexErcXwsWFOX9D8xwe6jHj999rFMmIGg0jt_tQjPexVHcXsSh-xFbp2b-6ckUXrBYRnak0Hgg6M6BYxtaxa5XP2xLmXZDyWOv_DtuxciDUQGvO-q_ncX9vIbWFiG-0uis08Y3xOrh5zZ0v2IsYxI9NdD51uI5d8x23rEeZxOrDUzd0CskeP63sCmDThzc7wuQAdgjqHG8sSWWNE6vTEaUXaktXjIwBY">
+</div>
+<div class="absolute -top-10 -right-10 w-full h-full border-2 border-primary rounded-[3rem] -z-0 transform translate-x-4 translate-y-4"></div>
+<div class="absolute -bottom-6 -right-6 glass p-8 rounded-3xl shadow-2xl z-20 max-w-[280px]">
+<p class="text-sm font-medium text-slate-600 leading-relaxed italic">
+                            "LocalConnect transformed how we hire. We found our lead engineer in just 48 hours."
+                        </p>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="text-xs font-bold">Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500">CTO, TechLocal</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<span class="text-primary font-bold text-sm uppercase tracking-widest">Our Vision</span>
+<h2 class="text-4xl font-extrabold text-slate-900 mt-4 mb-6 leading-tight">
+                        Helping People Find Better <span class="text-gradient">Local Careers</span>
+</h2>
+<p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        LocalConnect is more than just a job board. We're a bridge between ambition and opportunity. Our mission is to strengthen local economies by ensuring every business can find the right talent, right in their backyard.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 font-semibold text-slate-800">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-lg">check</span>
+                            Smart skill-matching technology
+                        </li>
+<li class="flex items-center gap-3 font-semibold text-slate-800">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-lg">check</span>
+                            Verified local employer network
+                        </li>
+<li class="flex items-center gap-3 font-semibold text-slate-800">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-lg">check</span>
+                            Streamlined application process
+                        </li>
+</ul>
+<button class="bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-primary-container transition-all shadow-xl shadow-primary/20">Learn More About Us</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-background" id="contact">
+<div class="max-w-4xl mx-auto px-6">
+<div class="text-center mb-12">
+<span class="text-primary font-bold text-sm uppercase tracking-widest">Get In Touch</span>
+<h2 class="text-4xl font-extrabold text-slate-900 mt-2">Contact LocalConnect</h2>
+<p class="text-slate-500 mt-4">Have questions? We're here to help you navigate your journey.</p>
+</div>
+<div class="glass p-10 rounded-[2.5rem] shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 text-slate-100 transform rotate-12 -z-0">
+<span class="material-symbols-outlined text-[150px]">mail</span>
+</div>
+<form class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 ml-1">Your Name</label>
+<input class="w-full bg-white border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary/20 shadow-sm" placeholder="John Doe" type="text">
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 ml-1">Your Email</label>
+<input class="w-full bg-white border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary/20 shadow-sm" placeholder="john@example.com" type="email">
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-sm font-bold text-slate-700 ml-1">Subject</label>
+<input class="w-full bg-white border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary/20 shadow-sm" placeholder="How can we help?" type="text">
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-sm font-bold text-slate-700 ml-1">Message</label>
+<textarea class="w-full bg-white border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary/20 shadow-sm" placeholder="Tell us more about your inquiry..." rows="5"></textarea>
+</div>
+<div class="md:col-span-2">
+<button class="w-full bg-primary text-white py-5 rounded-xl font-extrabold text-lg shadow-xl shadow-primary/30 hover:bg-primary-container transition-all">Send Message</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-slate-900 text-white pt-20 pb-10">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-2">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">hub</span>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-white font-display">LocalConnect</span>
+</div>
+<p class="text-slate-400 max-w-sm leading-relaxed mb-8">
+                    The premier platform for connecting local employers with top-tier talent. Building stronger communities, one career at a time.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-6">Quick Links</h4>
+<ul class="space-y-4 text-slate-400">
+<li class=""><a class="hover:text-primary transition-colors" href="#">Find Jobs</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Post a Job</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Pricing Plans</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Job Alerts</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-6">Legal</h4>
+<ul class="space-y-4 text-slate-400">
+<li class=""><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Support</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 pt-10 border-t border-slate-800 flex flex-col md:row items-center justify-between gap-6 text-sm text-slate-500">
+<p class="">© 2026 LocalConnect. All Rights Reserved.</p>
+<div class="flex gap-8">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">language</span> English (US)</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">lock</span> Secure Platform</span>
+</div>
+</div>
+</footer>
+
+
+</body></html>
